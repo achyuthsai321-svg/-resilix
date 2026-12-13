@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resilix | Reliability lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1130px;padding:28px 4%;background:#0a111d;color:#eef4ff;font:15px system-ui}
+header,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #273648;padding-bottom:20px;font-size:22px}
+small,label,a{color:#a4bad1;font-size:13px}h1{font-size:clamp(28px,5vw,46px);margin:24px 0 6px;letter-spacing:-1px}
+h2{font-size:17px;margin:0 0 14px}p{color:#a4bad1;line-height:1.6;margin:6px 0 14px}
+section,article{padding:19px;background:#111e30;border:1px solid #26394e;border-radius:13px;min-width:0}
+.grid,#nodes{display:grid;gap:12px;margin:15px 0;grid-template-columns:1fr 1fr}
+#nodes{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+strong{display:block;font-size:23px;margin:9px 0}.ok,b{color:#62e6bf}.bad{color:#ff997c}
+button{border:1px solid #435b75;border-radius:8px;background:#20354c;font:inherit;color:white;padding:10px 14px;cursor:pointer}
+button:hover{border-color:#62e6bf}button:last-of-type{background:#62e6bf;color:#071f24}
+#events div{padding:10px 0;border-top:1px solid #26394e;line-height:1.6}time{color:#91abc7;font:13px monospace;margin-right:14px}
+#chart{display:flex;align-items:end;gap:3px;height:87px}i{flex:1;background:#69acd9;border-radius:3px;max-width:20px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}article{padding:12px}}
+</style>
+<header><b>◈ Resilix</b><small>RELIABILITY LAB &nbsp; / &nbsp; LOCAL</small><a href="/docs">API documentation ↗</a></header>
+<main><div class="bar"><h1 id="phase">Connecting…</h1><small id="clock"></small></div>
+<p>Checkout calls Orders. Orders needs Inventory and Payment. Inventory reads Stock.</p>
+<div id="nodes"></div>
+<section><div class="bar"><h2>Failure simulation</h2><label><input type="checkbox" id="auto"> Automatic recovery after 3 failing rounds</label></div>
+<div class="bar"><button data-action="stock">Fail stock</button><button data-action="payment">Fail payment</button><button data-action="clear">Clear fault</button></div><small role="alert" id="msg"></small></section>
+<div class="grid"><section><h2>Probable cause</h2><strong id="cause"></strong><p id="why"></p></section>
+<section><h2>Checkout latency · <span id="lat"></span></h2><div id="chart"></div><small>Last 60 probes · relative to window peak</small></section></div>
+<section><h2>Incident timeline</h2><div id="events"></div></section></main>
+<script>
+const el=id=>document.getElementById(id)
+let pending=null
+async function control(action){
+ pending=action
+ try{const r=await fetch('/control/'+action,{method:'POST',headers:{'X-Resilix':'demo'}})
+ el('msg').textContent=r.ok?'':(await r.json()).detail
+ }catch{el('msg').textContent='Control unavailable'}finally{pending=null}
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>control(b.dataset.action))
+el('auto').onchange=e=>control(e.target.checked?'auto-on':'auto-off')
+async function update(){
+ try{
+ const r=await fetch('/state',{cache:'no-store',signal:AbortSignal.timeout(3500)})
+ if(!r.ok)throw Error()
+ const d=await r.json()
+ el('phase').textContent=d.phase
+ el('phase').className=d.phase==='Healthy'?'ok':'bad'
+ el('clock').textContent='Last probe · '+new Date(d.timestamp*1000).toLocaleTimeString()
+ if(!pending)el('auto').checked=d.auto
+ el('nodes').innerHTML=d.rows.map(x=>'<article>'+x.service+'<strong class="'+(x.code===200?'ok':'bad')+'">'+(x.code||'Timeout')+'</strong><small>'+x.ms+' ms</small></article>').join('')
+ const top=d.ranking[0]
+ el('cause').textContent=top?.service|| (d.incident?'Checking recovery':'No open incident')
+ el('why').textContent=top?'Explains '+top.explains+' other failing endpoints by reverse graph traversal. Failing rounds: '+d.rounds:d.incident?'Waiting for a second healthy round.':'Inject a fault to see the affected callers.'
+ el('lat').textContent=d.rows[0].ms+' ms'
+ el('chart').innerHTML=d.history.map(x=>'<i title="'+x+' ms" style="height:'+Math.max(2,100*x/Math.max(...d.history,0.1))+'%"></i>').join('')
+ el('events').innerHTML=d.events.map(x=>'<div><time>'+new Date(x.utc).toLocaleString()+'</time>'+x.message+'</div>').join('')
+ }catch{el('phase').textContent='Waiting for live data';el('phase').className='bad'}
+ setTimeout(update,700)
+}
+update()
+</script></html>
