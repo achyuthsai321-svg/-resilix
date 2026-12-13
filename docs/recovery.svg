@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="432" viewBox="0 0 1100 432"><title>Recovery verified in 4.1s</title>
+<rect x="0" y="0" width="1100" height="432" fill="#091422" rx="18"/>
+<text x="36" y="43" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#59e2bd">RESILIX    /    RELIABILITY LAB</text>
+<text x="845" y="43" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" fill="#a9bdd5">02    /    LOCAL RUN</text>
+<text x="36" y="98" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="35" fill="#f5f9ff">Recovery verified in 4.1s</text>
+<rect x="36" y="130" width="330" height="220" fill="#142539" rx="12"/>
+<text x="56" y="168" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="22" fill="#f5f9ff">Before fault</text>
+<text x="56" y="224" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="30" fill="#59e2bd">5 / 5 healthy</text>
+<rect x="56" y="248" width="51" height="12" fill="#59e2bd" rx="4"/>
+<rect x="115" y="248" width="51" height="12" fill="#59e2bd" rx="4"/>
+<rect x="174" y="248" width="51" height="12" fill="#59e2bd" rx="4"/>
+<rect x="233" y="248" width="51" height="12" fill="#59e2bd" rx="4"/>
+<rect x="292" y="248" width="51" height="12" fill="#59e2bd" rx="4"/>
+<text x="56" y="310" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20" fill="#a9bdd5">Checkout    19.8 ms</text>
+<rect x="385" y="130" width="330" height="220" fill="#142539" rx="12"/>
+<text x="405" y="168" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="22" fill="#f5f9ff">Stock offline</text>
+<text x="405" y="224" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="30" fill="#ff8875">1 / 5 healthy</text>
+<rect x="405" y="248" width="51" height="12" fill="#ffc375" rx="4"/>
+<rect x="464" y="248" width="51" height="12" fill="#ffc375" rx="4"/>
+<rect x="523" y="248" width="51" height="12" fill="#ffc375" rx="4"/>
+<rect x="582" y="248" width="51" height="12" fill="#ff8875" rx="4"/>
+<rect x="641" y="248" width="51" height="12" fill="#59e2bd" rx="4"/>
+<text x="405" y="310" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20" fill="#a9bdd5">Checkout    18.7 ms</text>
+<rect x="734" y="130" width="330" height="220" fill="#142539" rx="12"/>
+<text x="754" y="168" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="22" fill="#f5f9ff">After recovery</text>
+<text x="754" y="224" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="30" fill="#59e2bd">5 / 5 healthy</text>
+<rect x="754" y="248" width="51" height="12" fill="#59e2bd" rx="4"/>
+<rect x="813" y="248" width="51" height="12" fill="#59e2bd" rx="4"/>
+<rect x="872" y="248" width="51" height="12" fill="#59e2bd" rx="4"/>
+<rect x="931" y="248" width="51" height="12" fill="#59e2bd" rx="4"/>
+<rect x="990" y="248" width="51" height="12" fill="#59e2bd" rx="4"/>
+<text x="754" y="310" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20" fill="#a9bdd5">Checkout    16.6 ms</text>
+<text x="36" y="399" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="20" fill="#a9bdd5">Detection to resolution   /   3 failed rounds, one automatic reset, 2 healthy rounds</text></svg>
