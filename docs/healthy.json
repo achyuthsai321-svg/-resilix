@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "service": "checkout",
+      "code": 200,
+      "ms": 19.8
+    },
+    {
+      "service": "orders",
+      "code": 200,
+      "ms": 15.6
+    },
+    {
+      "service": "inventory",
+      "code": 200,
+      "ms": 14.3
+    },
+    {
+      "service": "stock",
+      "code": 200,
+      "ms": 9.3
+    },
+    {
+      "service": "payment",
+      "code": 200,
+      "ms": 5.6
+    }
+  ],
+  "ranking": [],
+  "incident": null,
+  "rounds": 0,
+  "phase": "Healthy",
+  "history": [
+    21.4,
+    19.8
+  ],
+  "auto": false,
+  "fault": null,
+  "timestamp": 1797144298.6456716,
+  "events": [
+    {
+      "utc": "2026-12-13T06:44:57+00:00",
+      "message": "Monitor started \u00b7 new session"
+    }
+  ]
+}

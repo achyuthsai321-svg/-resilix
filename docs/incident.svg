@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470"><title>One stock failure breaks checkout</title>
+<rect x="0" y="0" width="1100" height="470" fill="#091422" rx="18"/>
+<text x="36" y="43" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#59e2bd">RESILIX    /    RELIABILITY LAB</text>
+<text x="845" y="43" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="16" fill="#a9bdd5">01    /    INCIDENT MAP</text>
+<text x="36" y="98" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="35" fill="#f5f9ff">One stock failure breaks checkout</text>
+<path d="M245 220H310" fill="none" stroke="#758eac" stroke-width="3"/>
+<path d="M515 220H545V183H590" fill="none" stroke="#758eac" stroke-width="3"/>
+<path d="M545 220V303H590" fill="none" stroke="#758eac" stroke-width="3"/>
+<path d="M795 183H865" fill="none" stroke="#758eac" stroke-width="3"/>
+<path d="M310 220l-11 -7v14Z" fill="#758eac"/>
+<path d="M590 183l-11 -7v14Z" fill="#758eac"/>
+<path d="M590 303l-11 -7v14Z" fill="#758eac"/>
+<path d="M865 183l-11 -7v14Z" fill="#758eac"/>
+<rect x="40" y="174" width="205" height="92" fill="#192b41" rx="12"/>
+<rect x="40" y="187" width="5" height="66" fill="#ffc375" rx="2"/>
+<text x="58" y="209" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="23" fill="#f5f9ff">Checkout</text>
+<text x="58" y="243" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="20" fill="#ffc375">HTTP 502</text>
+<rect x="310" y="174" width="205" height="92" fill="#192b41" rx="12"/>
+<rect x="310" y="187" width="5" height="66" fill="#ffc375" rx="2"/>
+<text x="328" y="209" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="23" fill="#f5f9ff">Orders</text>
+<text x="328" y="243" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="20" fill="#ffc375">HTTP 502</text>
+<rect x="590" y="137" width="205" height="92" fill="#192b41" rx="12"/>
+<rect x="590" y="150" width="5" height="66" fill="#ffc375" rx="2"/>
+<text x="608" y="172" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="23" fill="#f5f9ff">Inventory</text>
+<text x="608" y="206" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="20" fill="#ffc375">HTTP 502</text>
+<rect x="865" y="137" width="205" height="92" fill="#192b41" rx="12"/>
+<rect x="865" y="150" width="5" height="66" fill="#ff8875" rx="2"/>
+<text x="883" y="172" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="23" fill="#f5f9ff">Stock</text>
+<text x="883" y="206" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="20" fill="#ff8875">HTTP 503</text>
+<rect x="590" y="257" width="205" height="92" fill="#192b41" rx="12"/>
+<rect x="590" y="270" width="5" height="66" fill="#59e2bd" rx="2"/>
+<text x="608" y="292" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="23" fill="#f5f9ff">Payment</text>
+<text x="608" y="326" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="20" fill="#59e2bd">HTTP 200</text>
+<text x="40" y="319" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19" fill="#a9bdd5">Probable cause</text>
+<text x="40" y="355" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="27" fill="#ff8875">Stock</text>
+<text x="151" y="355" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="21" fill="#f5f9ff">3 affected callers</text>
+<rect x="36" y="389" width="1028" height="2" fill="#293c53" rx="12"/>
+<rect x="40" y="424" width="12" height="12" fill="#ff8875" rx="12"/>
+<text x="64" y="437" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19" fill="#f5f9ff">503   Injected fault</text>
+<rect x="375" y="424" width="12" height="12" fill="#ffc375" rx="12"/>
+<text x="399" y="437" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19" fill="#f5f9ff">502   Dependency failed</text>
+<rect x="780" y="424" width="12" height="12" fill="#59e2bd" rx="12"/>
+<text x="804" y="437" font-family="DejaVu Sans, sans-serif" font-weight="500" font-size="19" fill="#f5f9ff">200   Healthy</text></svg>
