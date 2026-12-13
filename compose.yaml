@@ -1,0 +1,26 @@
+x-service: &base
+  build: ./resilix
+  restart: unless-stopped
+services:
+  monitor:
+    <<: *base
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["history:/data"]
+    depends_on: [checkout, orders, inventory, stock, payment]
+  checkout:
+    <<: *base
+    environment: {ROLE: checkout}
+  orders:
+    <<: *base
+    environment: {ROLE: orders}
+  inventory:
+    <<: *base
+    environment: {ROLE: inventory}
+  stock:
+    <<: *base
+    environment: {ROLE: stock}
+  payment:
+    <<: *base
+    environment: {ROLE: payment}
+volumes:
+  history: {}

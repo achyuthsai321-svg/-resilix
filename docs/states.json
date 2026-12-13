@@ -1,0 +1,548 @@
+[
+  {
+    "model": "Typical latency",
+    "slow": false,
+    "rows": [
+      {
+        "service": "checkout",
+        "code": 200,
+        "ms": 11.1
+      },
+      {
+        "service": "orders",
+        "code": 200,
+        "ms": 8.3
+      },
+      {
+        "service": "inventory",
+        "code": 200,
+        "ms": 7.8
+      },
+      {
+        "service": "stock",
+        "code": 200,
+        "ms": 3.2
+      },
+      {
+        "service": "payment",
+        "code": 200,
+        "ms": 3.0
+      }
+    ],
+    "ranking": [],
+    "incident": null,
+    "rounds": 0,
+    "phase": "Healthy",
+    "history": [
+      23.8,
+      8.9,
+      10.1,
+      9.6,
+      15.2,
+      8.8,
+      8.2,
+      14.5,
+      9.9,
+      14.0,
+      7.7,
+      11.1
+    ],
+    "auto": false,
+    "fault": null,
+    "timestamp": 1797144860.7908106,
+    "events": [
+      {
+        "utc": "2026-12-13T06:54:09+00:00",
+        "message": "Monitor started \u00b7 new session"
+      }
+    ]
+  },
+  {
+    "model": "HTTP failure",
+    "slow": false,
+    "rows": [
+      {
+        "service": "checkout",
+        "code": 502,
+        "ms": 9.3
+      },
+      {
+        "service": "orders",
+        "code": 502,
+        "ms": 7.8
+      },
+      {
+        "service": "inventory",
+        "code": 502,
+        "ms": 6.5
+      },
+      {
+        "service": "stock",
+        "code": 503,
+        "ms": 6.1
+      },
+      {
+        "service": "payment",
+        "code": 200,
+        "ms": 6.0
+      }
+    ],
+    "ranking": [
+      {
+        "service": "stock",
+        "explains": 3
+      },
+      {
+        "service": "inventory",
+        "explains": 2
+      },
+      {
+        "service": "orders",
+        "explains": 1
+      },
+      {
+        "service": "checkout",
+        "explains": 0
+      }
+    ],
+    "incident": "stock",
+    "rounds": 1,
+    "phase": "Degraded",
+    "history": [
+      23.8,
+      8.9,
+      10.1,
+      9.6,
+      15.2,
+      8.8,
+      8.2,
+      14.5,
+      9.9,
+      14.0,
+      7.7,
+      11.1,
+      11.5,
+      9.2,
+      9.5,
+      9.3
+    ],
+    "auto": false,
+    "fault": "stock",
+    "timestamp": 1797144864.8402653,
+    "events": [
+      {
+        "utc": "2026-12-13T06:54:24+00:00",
+        "message": "Incident opened \u00b7 suspected stock \u00b7 failing checkout, inventory, orders, stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:24+00:00",
+        "message": "Operator \u00b7 stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:09+00:00",
+        "message": "Monitor started \u00b7 new session"
+      }
+    ]
+  },
+  {
+    "model": "Typical latency",
+    "slow": false,
+    "rows": [
+      {
+        "service": "checkout",
+        "code": 200,
+        "ms": 9.6
+      },
+      {
+        "service": "orders",
+        "code": 200,
+        "ms": 8.2
+      },
+      {
+        "service": "inventory",
+        "code": 200,
+        "ms": 5.3
+      },
+      {
+        "service": "stock",
+        "code": 200,
+        "ms": 3.6
+      },
+      {
+        "service": "payment",
+        "code": 200,
+        "ms": 2.7
+      }
+    ],
+    "ranking": [],
+    "incident": "stock",
+    "rounds": 4,
+    "phase": "Verifying",
+    "history": [
+      23.8,
+      8.9,
+      10.1,
+      9.6,
+      15.2,
+      8.8,
+      8.2,
+      14.5,
+      9.9,
+      14.0,
+      7.7,
+      11.1,
+      11.5,
+      9.2,
+      9.5,
+      9.3,
+      11.0,
+      10.5,
+      10.9,
+      9.6
+    ],
+    "auto": true,
+    "fault": null,
+    "timestamp": 1797144868.8895895,
+    "events": [
+      {
+        "utc": "2026-12-13T06:54:27+00:00",
+        "message": "Automatic recovery \u00b7 cleared demo fault on stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:27+00:00",
+        "message": "Operator \u00b7 auto-on"
+      },
+      {
+        "utc": "2026-12-13T06:54:24+00:00",
+        "message": "Incident opened \u00b7 suspected stock \u00b7 failing checkout, inventory, orders, stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:24+00:00",
+        "message": "Operator \u00b7 stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:09+00:00",
+        "message": "Monitor started \u00b7 new session"
+      }
+    ]
+  },
+  {
+    "model": "Typical latency",
+    "slow": false,
+    "rows": [
+      {
+        "service": "checkout",
+        "code": 200,
+        "ms": 8.0
+      },
+      {
+        "service": "orders",
+        "code": 200,
+        "ms": 5.5
+      },
+      {
+        "service": "inventory",
+        "code": 200,
+        "ms": 4.3
+      },
+      {
+        "service": "stock",
+        "code": 200,
+        "ms": 2.9
+      },
+      {
+        "service": "payment",
+        "code": 200,
+        "ms": 3.0
+      }
+    ],
+    "ranking": [],
+    "incident": null,
+    "rounds": 0,
+    "phase": "Healthy",
+    "history": [
+      23.8,
+      8.9,
+      10.1,
+      9.6,
+      15.2,
+      8.8,
+      8.2,
+      14.5,
+      9.9,
+      14.0,
+      7.7,
+      11.1,
+      11.5,
+      9.2,
+      9.5,
+      9.3,
+      11.0,
+      10.5,
+      10.9,
+      9.6,
+      8.0
+    ],
+    "auto": true,
+    "fault": null,
+    "timestamp": 1797144869.900344,
+    "events": [
+      {
+        "utc": "2026-12-13T06:54:29+00:00",
+        "message": "Resolved \u00b7 stock \u00b7 5.1s from detection \u00b7 two healthy rounds"
+      },
+      {
+        "utc": "2026-12-13T06:54:27+00:00",
+        "message": "Automatic recovery \u00b7 cleared demo fault on stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:27+00:00",
+        "message": "Operator \u00b7 auto-on"
+      },
+      {
+        "utc": "2026-12-13T06:54:24+00:00",
+        "message": "Incident opened \u00b7 suspected stock \u00b7 failing checkout, inventory, orders, stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:24+00:00",
+        "message": "Operator \u00b7 stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:09+00:00",
+        "message": "Monitor started \u00b7 new session"
+      }
+    ]
+  },
+  {
+    "model": "HTTP failure",
+    "slow": false,
+    "rows": [
+      {
+        "service": "checkout",
+        "code": 502,
+        "ms": 9.2
+      },
+      {
+        "service": "orders",
+        "code": 502,
+        "ms": 7.1
+      },
+      {
+        "service": "inventory",
+        "code": 200,
+        "ms": 5.2
+      },
+      {
+        "service": "stock",
+        "code": 200,
+        "ms": 3.8
+      },
+      {
+        "service": "payment",
+        "code": 503,
+        "ms": 2.6
+      }
+    ],
+    "ranking": [
+      {
+        "service": "payment",
+        "explains": 2
+      },
+      {
+        "service": "orders",
+        "explains": 1
+      },
+      {
+        "service": "checkout",
+        "explains": 0
+      }
+    ],
+    "incident": "payment",
+    "rounds": 1,
+    "phase": "Degraded",
+    "history": [
+      23.8,
+      8.9,
+      10.1,
+      9.6,
+      15.2,
+      8.8,
+      8.2,
+      14.5,
+      9.9,
+      14.0,
+      7.7,
+      11.1,
+      11.5,
+      9.2,
+      9.5,
+      9.3,
+      11.0,
+      10.5,
+      10.9,
+      9.6,
+      8.0,
+      9.5,
+      10.5,
+      9.2
+    ],
+    "auto": false,
+    "fault": "payment",
+    "timestamp": 1797144872.9364083,
+    "events": [
+      {
+        "utc": "2026-12-13T06:54:32+00:00",
+        "message": "Incident opened \u00b7 suspected payment \u00b7 failing checkout, orders, payment"
+      },
+      {
+        "utc": "2026-12-13T06:54:32+00:00",
+        "message": "Operator \u00b7 payment"
+      },
+      {
+        "utc": "2026-12-13T06:54:32+00:00",
+        "message": "Operator \u00b7 auto-off"
+      },
+      {
+        "utc": "2026-12-13T06:54:29+00:00",
+        "message": "Resolved \u00b7 stock \u00b7 5.1s from detection \u00b7 two healthy rounds"
+      },
+      {
+        "utc": "2026-12-13T06:54:27+00:00",
+        "message": "Automatic recovery \u00b7 cleared demo fault on stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:27+00:00",
+        "message": "Operator \u00b7 auto-on"
+      },
+      {
+        "utc": "2026-12-13T06:54:24+00:00",
+        "message": "Incident opened \u00b7 suspected stock \u00b7 failing checkout, inventory, orders, stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:24+00:00",
+        "message": "Operator \u00b7 stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:09+00:00",
+        "message": "Monitor started \u00b7 new session"
+      }
+    ]
+  },
+  {
+    "model": "Unusual latency",
+    "slow": true,
+    "rows": [
+      {
+        "service": "checkout",
+        "code": 200,
+        "ms": 331.8
+      },
+      {
+        "service": "orders",
+        "code": 200,
+        "ms": 327.1
+      },
+      {
+        "service": "inventory",
+        "code": 200,
+        "ms": 325.0
+      },
+      {
+        "service": "stock",
+        "code": 200,
+        "ms": 324.1
+      },
+      {
+        "service": "payment",
+        "code": 200,
+        "ms": 4.2
+      }
+    ],
+    "ranking": [],
+    "incident": null,
+    "rounds": 0,
+    "phase": "Healthy",
+    "history": [
+      23.8,
+      8.9,
+      10.1,
+      9.6,
+      15.2,
+      8.8,
+      8.2,
+      14.5,
+      9.9,
+      14.0,
+      7.7,
+      11.1,
+      11.5,
+      9.2,
+      9.5,
+      9.3,
+      11.0,
+      10.5,
+      10.9,
+      9.6,
+      8.0,
+      9.5,
+      10.5,
+      9.2,
+      9.7,
+      11.5,
+      331.8
+    ],
+    "auto": false,
+    "fault": null,
+    "timestamp": 1797144876.30062,
+    "events": [
+      {
+        "utc": "2026-12-13T06:54:35+00:00",
+        "message": "Operator \u00b7 slow-on"
+      },
+      {
+        "utc": "2026-12-13T06:54:34+00:00",
+        "message": "Resolved \u00b7 payment \u00b7 2.0s from detection \u00b7 two healthy rounds"
+      },
+      {
+        "utc": "2026-12-13T06:54:32+00:00",
+        "message": "Operator \u00b7 clear"
+      },
+      {
+        "utc": "2026-12-13T06:54:32+00:00",
+        "message": "Incident opened \u00b7 suspected payment \u00b7 failing checkout, orders, payment"
+      },
+      {
+        "utc": "2026-12-13T06:54:32+00:00",
+        "message": "Operator \u00b7 payment"
+      },
+      {
+        "utc": "2026-12-13T06:54:32+00:00",
+        "message": "Operator \u00b7 auto-off"
+      },
+      {
+        "utc": "2026-12-13T06:54:29+00:00",
+        "message": "Resolved \u00b7 stock \u00b7 5.1s from detection \u00b7 two healthy rounds"
+      },
+      {
+        "utc": "2026-12-13T06:54:27+00:00",
+        "message": "Automatic recovery \u00b7 cleared demo fault on stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:27+00:00",
+        "message": "Operator \u00b7 auto-on"
+      },
+      {
+        "utc": "2026-12-13T06:54:24+00:00",
+        "message": "Incident opened \u00b7 suspected stock \u00b7 failing checkout, inventory, orders, stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:24+00:00",
+        "message": "Operator \u00b7 stock"
+      },
+      {
+        "utc": "2026-12-13T06:54:09+00:00",
+        "message": "Monitor started \u00b7 new session"
+      }
+    ]
+  }
+]

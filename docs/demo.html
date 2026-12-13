@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resilix · Incident lab</title>
+<style>
+*{box-sizing:border-box}body{background:#080f19;color:#f4f7ff;margin:auto;max-width:1340px;padding:0 4%;font:15px Arial,sans-serif}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{height:72px;border-bottom:1px solid #253449;font-size:22px;font-weight:bold}
+small,label,time,a{color:#a2b4cf;font-size:14px;font-weight:400}
+em{font-style:normal;letter-spacing:1.7px;font-size:12px;color:#9cb4d1;font-weight:bold}
+b,.ok{color:#55e3bb}.bad{color:#ff8f79}.warn{color:#ffca75}
+h1{font-size:34px;letter-spacing:-1px;margin:22px 0}h2{font-size:18px;margin:0 0 14px}p{line-height:1.5;color:#a2b4cf}
+.grid,.stats{display:grid;grid-template-columns:1.9fr 1fr;gap:16px;margin-bottom:16px}
+.stats{grid-template-columns:repeat(4,1fr)}
+section{background:#101c2c;border:1px solid #25364e;border-radius:15px;padding:20px;min-width:0}
+strong{display:block;font-size:25px;margin-top:10px;letter-spacing:-.5px}
+button{font:inherit;padding:10px 14px;color:#e3ebfb;background:#1a2b41;border:1px solid #38516f;border-radius:8px;cursor:pointer}
+button:hover,button:focus,.chosen{border-color:#62dbbf;background:#20394a}
+button:last-child.action{background:#66e3c3;color:#08261f}
+nav{justify-content:flex-start;gap:9px;margin-top:18px}
+.map{height:198px;position:relative;background:radial-gradient(#22344b 1px,transparent 1px);background-size:16px 16px}
+.wires{position:absolute;top:0;bottom:0;left:0;right:0;background:linear-gradient(#6892b5,#6892b5) 0 49%/50% 2px no-repeat,linear-gradient(#6892b5,#6892b5) 50% 50%/2px 55% no-repeat,linear-gradient(#6892b5,#6892b5) 100% 22%/50% 2px no-repeat,linear-gradient(#6892b5,#6892b5) 55.6% 77%/10% 2px no-repeat}
+.node{position:absolute;width:22%;padding:12px 0;font-size:16px;font-weight:bold}
+.node span{display:block;font:14px monospace;margin-top:8px}
+.chart{height:112px;display:flex;align-items:flex-end;border-bottom:1px solid #3e526d;background:repeating-linear-gradient(0deg,#24344b 0 1px,transparent 1px 28px);margin:17px 0 12px}
+i{background:#6da5ff;flex:1;max-width:24px;margin-right:3px;border-radius:3px 3px 0 0}
+.event{display:flex;gap:16px;padding:12px 0;border-top:1px solid #26394f}
+time{font:14px monospace}.footer{margin:16px 0 30px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.node{font-size:13px}.node span{font-size:12px}strong{font-size:19px}section{padding:13px}}
+@media(max-width:490px){.map{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:6px}.wires{display:none}.node{position:static;width:auto}nav{gap:6px}button{font-size:13px;padding:9px}h1{font-size:26px}}
+</style>
+<div id="root">Loading service probes…</div>
+
+<script>
+const replay=[{"model": "Typical latency", "slow": false, "rows": [{"service": "checkout", "code": 200, "ms": 11.1}, {"service": "orders", "code": 200, "ms": 8.3}, {"service": "inventory", "code": 200, "ms": 7.8}, {"service": "stock", "code": 200, "ms": 3.2}, {"service": "payment", "code": 200, "ms": 3.0}], "ranking": [], "incident": null, "rounds": 0, "phase": "Healthy", "history": [23.8, 8.9, 10.1, 9.6, 15.2, 8.8, 8.2, 14.5, 9.9, 14.0, 7.7, 11.1], "auto": false, "fault": null, "timestamp": 1797144860.7908106, "events": [{"utc": "2026-12-13T06:54:09+00:00", "message": "Monitor started \u00b7 new session"}]}, {"model": "HTTP failure", "slow": false, "rows": [{"service": "checkout", "code": 502, "ms": 9.3}, {"service": "orders", "code": 502, "ms": 7.8}, {"service": "inventory", "code": 502, "ms": 6.5}, {"service": "stock", "code": 503, "ms": 6.1}, {"service": "payment", "code": 200, "ms": 6.0}], "ranking": [{"service": "stock", "explains": 3}, {"service": "inventory", "explains": 2}, {"service": "orders", "explains": 1}, {"service": "checkout", "explains": 0}], "incident": "stock", "rounds": 1, "phase": "Degraded", "history": [23.8, 8.9, 10.1, 9.6, 15.2, 8.8, 8.2, 14.5, 9.9, 14.0, 7.7, 11.1, 11.5, 9.2, 9.5, 9.3], "auto": false, "fault": "stock", "timestamp": 1797144864.8402653, "events": [{"utc": "2026-12-13T06:54:24+00:00", "message": "Incident opened \u00b7 suspected stock \u00b7 failing checkout, inventory, orders, stock"}, {"utc": "2026-12-13T06:54:24+00:00", "message": "Operator \u00b7 stock"}, {"utc": "2026-12-13T06:54:09+00:00", "message": "Monitor started \u00b7 new session"}]}, {"model": "Typical latency", "slow": false, "rows": [{"service": "checkout", "code": 200, "ms": 9.6}, {"service": "orders", "code": 200, "ms": 8.2}, {"service": "inventory", "code": 200, "ms": 5.3}, {"service": "stock", "code": 200, "ms": 3.6}, {"service": "payment", "code": 200, "ms": 2.7}], "ranking": [], "incident": "stock", "rounds": 4, "phase": "Verifying", "history": [23.8, 8.9, 10.1, 9.6, 15.2, 8.8, 8.2, 14.5, 9.9, 14.0, 7.7, 11.1, 11.5, 9.2, 9.5, 9.3, 11.0, 10.5, 10.9, 9.6], "auto": true, "fault": null, "timestamp": 1797144868.8895895, "events": [{"utc": "2026-12-13T06:54:27+00:00", "message": "Automatic recovery \u00b7 cleared demo fault on stock"}, {"utc": "2026-12-13T06:54:27+00:00", "message": "Operator \u00b7 auto-on"}, {"utc": "2026-12-13T06:54:24+00:00", "message": "Incident opened \u00b7 suspected stock \u00b7 failing checkout, inventory, orders, stock"}, {"utc": "2026-12-13T06:54:24+00:00", "message": "Operator \u00b7 stock"}, {"utc": "2026-12-13T06:54:09+00:00", "message": "Monitor started \u00b7 new session"}]}, {"model": "Typical latency", "slow": false, "rows": [{"service": "checkout", "code": 200, "ms": 8.0}, {"service": "orders", "code": 200, "ms": 5.5}, {"service": "inventory", "code": 200, "ms": 4.3}, {"service": "stock", "code": 200, "ms": 2.9}, {"service": "payment", "code": 200, "ms": 3.0}], "ranking": [], "incident": null, "rounds": 0, "phase": "Healthy", "history": [23.8, 8.9, 10.1, 9.6, 15.2, 8.8, 8.2, 14.5, 9.9, 14.0, 7.7, 11.1, 11.5, 9.2, 9.5, 9.3, 11.0, 10.5, 10.9, 9.6, 8.0], "auto": true, "fault": null, "timestamp": 1797144869.900344, "events": [{"utc": "2026-12-13T06:54:29+00:00", "message": "Resolved \u00b7 stock \u00b7 5.1s from detection \u00b7 two healthy rounds"}, {"utc": "2026-12-13T06:54:27+00:00", "message": "Automatic recovery \u00b7 cleared demo fault on stock"}, {"utc": "2026-12-13T06:54:27+00:00", "message": "Operator \u00b7 auto-on"}, {"utc": "2026-12-13T06:54:24+00:00", "message": "Incident opened \u00b7 suspected stock \u00b7 failing checkout, inventory, orders, stock"}, {"utc": "2026-12-13T06:54:24+00:00", "message": "Operator \u00b7 stock"}, {"utc": "2026-12-13T06:54:09+00:00", "message": "Monitor started \u00b7 new session"}]}, {"model": "HTTP failure", "slow": false, "rows": [{"service": "checkout", "code": 502, "ms": 9.2}, {"service": "orders", "code": 502, "ms": 7.1}, {"service": "inventory", "code": 200, "ms": 5.2}, {"service": "stock", "code": 200, "ms": 3.8}, {"service": "payment", "code": 503, "ms": 2.6}], "ranking": [{"service": "payment", "explains": 2}, {"service": "orders", "explains": 1}, {"service": "checkout", "explains": 0}], "incident": "payment", "rounds": 1, "phase": "Degraded", "history": [23.8, 8.9, 10.1, 9.6, 15.2, 8.8, 8.2, 14.5, 9.9, 14.0, 7.7, 11.1, 11.5, 9.2, 9.5, 9.3, 11.0, 10.5, 10.9, 9.6, 8.0, 9.5, 10.5, 9.2], "auto": false, "fault": "payment", "timestamp": 1797144872.9364083, "events": [{"utc": "2026-12-13T06:54:32+00:00", "message": "Incident opened \u00b7 suspected payment \u00b7 failing checkout, orders, payment"}, {"utc": "2026-12-13T06:54:32+00:00", "message": "Operator \u00b7 payment"}, {"utc": "2026-12-13T06:54:32+00:00", "message": "Operator \u00b7 auto-off"}, {"utc": "2026-12-13T06:54:29+00:00", "message": "Resolved \u00b7 stock \u00b7 5.1s from detection \u00b7 two healthy rounds"}, {"utc": "2026-12-13T06:54:27+00:00", "message": "Automatic recovery \u00b7 cleared demo fault on stock"}, {"utc": "2026-12-13T06:54:27+00:00", "message": "Operator \u00b7 auto-on"}, {"utc": "2026-12-13T06:54:24+00:00", "message": "Incident opened \u00b7 suspected stock \u00b7 failing checkout, inventory, orders, stock"}, {"utc": "2026-12-13T06:54:24+00:00", "message": "Operator \u00b7 stock"}, {"utc": "2026-12-13T06:54:09+00:00", "message": "Monitor started \u00b7 new session"}]}, {"model": "Unusual latency", "slow": true, "rows": [{"service": "checkout", "code": 200, "ms": 331.8}, {"service": "orders", "code": 200, "ms": 327.1}, {"service": "inventory", "code": 200, "ms": 325.0}, {"service": "stock", "code": 200, "ms": 324.1}, {"service": "payment", "code": 200, "ms": 4.2}], "ranking": [], "incident": null, "rounds": 0, "phase": "Healthy", "history": [23.8, 8.9, 10.1, 9.6, 15.2, 8.8, 8.2, 14.5, 9.9, 14.0, 7.7, 11.1, 11.5, 9.2, 9.5, 9.3, 11.0, 10.5, 10.9, 9.6, 8.0, 9.5, 10.5, 9.2, 9.7, 11.5, 331.8], "auto": false, "fault": null, "timestamp": 1797144876.30062, "events": [{"utc": "2026-12-13T06:54:35+00:00", "message": "Operator \u00b7 slow-on"}, {"utc": "2026-12-13T06:54:34+00:00", "message": "Resolved \u00b7 payment \u00b7 2.0s from detection \u00b7 two healthy rounds"}, {"utc": "2026-12-13T06:54:32+00:00", "message": "Operator \u00b7 clear"}, {"utc": "2026-12-13T06:54:32+00:00", "message": "Incident opened \u00b7 suspected payment \u00b7 failing checkout, orders, payment"}, {"utc": "2026-12-13T06:54:32+00:00", "message": "Operator \u00b7 payment"}, {"utc": "2026-12-13T06:54:32+00:00", "message": "Operator \u00b7 auto-off"}, {"utc": "2026-12-13T06:54:29+00:00", "message": "Resolved \u00b7 stock \u00b7 5.1s from detection \u00b7 two healthy rounds"}, {"utc": "2026-12-13T06:54:27+00:00", "message": "Automatic recovery \u00b7 cleared demo fault on stock"}, {"utc": "2026-12-13T06:54:27+00:00", "message": "Operator \u00b7 auto-on"}, {"utc": "2026-12-13T06:54:24+00:00", "message": "Incident opened \u00b7 suspected stock \u00b7 failing checkout, inventory, orders, stock"}, {"utc": "2026-12-13T06:54:24+00:00", "message": "Operator \u00b7 stock"}, {"utc": "2026-12-13T06:54:09+00:00", "message": "Monitor started \u00b7 new session"}]}]
+const root=document.getElementById('root')
+const react=window.ReactDOM && ReactDOM.createRoot(root)
+function native(tag,props,...children){
+ const n=document.createElement(tag)
+ for(const [k,v] of Object.entries(props||{})){
+  if(k==='style')Object.assign(n.style,v)
+  else if(k==='onClick')n.onclick=v
+  else if(k==='key')continue
+  else n[k]=v
+ }
+ n.append(...children.flat())
+ return n
+}
+const h=react?React.createElement:native
+let data,selected='stock',error='',frame=0
+const pos=[[0,32],[26,32],[52,5],[78,5],[52,60]]
+const info={checkout:'Calls Orders',orders:'Calls Inventory and Payment',inventory:'Calls Stock',stock:'Supplies stock availability',payment:'Processes payments'}
+const color=x=>x===200?'ok':x===502?'warn':'bad'
+const title=x=>x[0].toUpperCase()+x.slice(1)
+const label=x=>h('small',null,x)
+const row=(...args)=>h('div',{className:'row'},...args)
+const card=(key,val,cls='')=>h('section',{key},h('em',null,key),h('strong',{className:cls},val))
+const button=(text,action)=>h('button',{className:'action',key:text,onClick:()=>control(action)},text)
+function Dashboard({d}){
+ const sorted=d.history.slice().sort((a,b)=>a-b),peak=Math.max(...sorted,1)
+ const top=d.ranking[0],focus=d.rows.find(r=>r.service===selected)
+ const controls=replay?['Healthy','Stock failure','Recovery check','Resolved','Payment failure','Slow stock'].map((x,i)=>button(x,i)):
+ [button('Fail stock','stock'),button('Fail payment','payment'),button(d.slow?'End delay':'Delay stock',d.slow?'slow-off':'slow-on'),button('Clear fault','clear')]
+ return h('main',null,
+ h('header',null,h('div',null,h('b',null,'◈  '),'Resilix'),h('em',null,replay?'RECORDED DEMO':'RELIABILITY LAB'),replay?label('6 snapshots'):h('a',{href:'/docs'},'API docs')),
+ row(h('h1',null,'Service overview'),h('b',{className:error?'bad':'ok'},error||((replay?'Snapshot · ':'●  Live   ·   ')+new Date(d.timestamp*1000).toLocaleTimeString()))),
+ h('div',{className:'stats'},card('STATUS',d.phase,d.phase==='Healthy'?'ok':'warn'),card('HEALTHY SERVICES',d.rows.filter(r=>r.code===200).length+' / 5'),card('CHECKOUT P95',sorted[Math.ceil(sorted.length*.95)-1]+' ms'),card('ISOLATION FOREST',d.model,d.model==='Unusual latency'?'warn':'')),
+ h('div',{className:'grid'},
+ h('section',null,row(h('h2',null,'Service dependencies'),label('Select a service')),
+ h('div',{className:'map'},h('div',{className:'wires'}),
+ ...d.rows.map((r,j)=>h('button',{key:r.service,style:{left:pos[j][0]+'%',top:pos[j][1]+'%'},className:'node '+(selected===r.service?'chosen':''),onClick:()=>{selected=r.service;render()}},title(r.service),h('span',{className:color(r.code)},'● '+(r.code||'Timeout'))))),
+ row(label(title(selected)+' · '+info[selected]),label(focus.ms+' ms'))),
+ h('section',null,h('h2',null,'Probable cause'),h('strong',{className:top?'bad':'ok'},top?title(top.service):d.incident?'Verifying recovery':'No open incident'),
+ h('p',null,top?'Explains '+top.explains+' other failing services. Scores count affected callers.':d.incident?'Waiting for a second healthy check.':'All five endpoints returned HTTP 200. Select a failure scenario to trace its impact.'),
+ ...d.ranking.map(r=>h('div',{className:'row event',key:r.service},title(r.service),h('b',null,String(r.explains)))),
+ label('Reverse breadth-first search'))),
+ h('section',null,row(h('h2',null,replay?'Explore a recorded incident':'Failure simulation'),replay?label('Choose any snapshot'):button('Auto recovery · '+(d.auto?'On':'Off'),d.auto?'auto-off':'auto-on')),h('nav',null,...controls)),
+ h('div',{className:'grid',style:{marginTop:'16px'}},h('section',null,row(h('h2',null,'Checkout latency'),label('Peak '+peak+' ms')),
+ h('div',{className:'chart'},...d.history.map((x,j)=>h('i',{key:j,title:x+' ms',style:{height:Math.max(2,x*100/peak)+'%'}}))),
+ row(label(sorted.length+' samples'),label('Latest '+d.rows[0].ms+' ms'))),
+ h('section',null,h('h2',null,'Incident timeline'),...d.events.slice(0,6).map((e,j)=>h('div',{className:'event',key:j},h('time',null,e.utc.slice(11,19)),e.message)))),
+ h('div',{className:'footer'},label(replay?'Recorded HTTP responses · controls switch between captured states.':'Model flags are advisory. Only injected failures can be cleared automatically.')))
+}
+function render(){
+ if(!data)return
+ if(react)react.render(h(Dashboard,{d:data}))
+ else {const view=Dashboard({d:data});root.textContent='';root.append(view)}
+}
+async function control(action){
+ if(replay){data=replay[action];render();return}
+ try{
+ const r=await fetch('/control/'+action,{method:'POST',headers:{'X-Resilix':'demo'}})
+ if(!r.ok)alert((await r.json()).detail)
+ }catch{alert('Monitor unavailable')}
+}
+async function refresh(){
+ try{
+ const r=await fetch('/state',{cache:'no-store'})
+ if(!r.ok)throw Error()
+ data=await r.json();error=''
+ }catch{error='Offline · last known state';if(!data)root.textContent='Waiting for monitor…'}
+ render()
+ setTimeout(refresh,800)
+}
+if(replay){data=replay[0];render()}else refresh()
+</script></html>

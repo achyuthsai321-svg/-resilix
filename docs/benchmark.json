@@ -1,0 +1,9 @@
+{
+  "requests": 100,
+  "concurrency": 5,
+  "success": 100,
+  "seconds": 0.391,
+  "rps": 255.76,
+  "p50_ms": 10.8,
+  "p95_ms": 67.54
+}
