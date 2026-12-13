@@ -64,3 +64,14 @@ class LiveTests(unittest.TestCase):
             finally:
                 proc.terminate()
                 proc.wait(timeout=10)
+
+
+class ModelTests(unittest.TestCase):
+    def test_warmup(self):
+        from detector import LatencyDetector
+        model = LatencyDetector()
+        self.assertEqual(model.observe([dict(code=503, ms=1)]), "HTTP failure")
+        for i in range(12):
+            model.observe([dict(code=200, ms=i+1)])
+        self.assertEqual(len(model.samples), 12)
+        self.assertEqual(model.observe([dict(code=200, ms=400)]), "Unusual latency")

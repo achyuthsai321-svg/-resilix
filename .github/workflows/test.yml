@@ -1,0 +1,26 @@
+name: Resilix tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r resilix/requirements.txt
+      - run: cd resilix && python -m unittest -v
+      - run: docker compose config -q
+      - run: docker compose up --build -d
+      - name: Wait for five healthy endpoints
+        run: |
+          for i in {1..45}; do
+            if curl -fsS http://127.0.0.1:8000/state | python -c 'import json,sys; d=json.load(sys.stdin); assert len(d["rows"])==5 and d["phase"]=="Healthy"'; then exit 0; fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - if: always()
+        run: docker compose down
